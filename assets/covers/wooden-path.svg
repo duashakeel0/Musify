@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg-wooden-path" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#582f0e"/>
+      <stop offset="100%" stop-color="#936639"/>
+    </linearGradient>
+    <radialGradient id="glow-wooden-path" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#c2a878" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#c2a878" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg-wooden-path)"/>
+  <circle cx="137" cy="113" r="150" fill="url(#glow-wooden-path)"/>
+  <path d="M 358.8,250.0 Q 358.8,250.0 328.2,278.3 Q 297.6,306.7 274.0,336.3 Q 250.4,365.9 213.4,354.3 Q 176.5,342.7 143.4,318.1 Q 110.4,293.5 121.5,254.0 Q 132.6,214.5 149.7,177.6 Q 166.9,140.7 206.5,149.6 Q 246.1,158.6 287.7,162.7 Q 329.3,166.7 344.1,208.4 Z" fill="#c2a878" opacity="0.35"/>
+  <path d="M 262.1,190.0 Q 262.1,190.0 255.9,219.2 Q 249.6,248.4 221.5,257.1 Q 193.4,265.8 165.4,264.8 Q 137.4,263.8 115.3,242.7 Q 93.2,221.6 99.4,192.3 Q 105.7,163.0 121.4,139.3 Q 137.1,115.6 166.0,110.6 Q 194.9,105.6 221.9,118.9 Q 248.8,132.2 255.5,161.1 Z" fill="#582f0e" opacity="0.4"/>
+  <g opacity="0.5" stroke="#c2a878" stroke-width="1.5" fill="none">
+    <circle cx="200" cy="200" r="40"/>
+    <circle cx="200" cy="200" r="66"/>
+    <circle cx="200" cy="200" r="92"/>
+    <circle cx="200" cy="200" r="118"/>
+    <circle cx="200" cy="200" r="144"/>
+  </g>
+</svg>

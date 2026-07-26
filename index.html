@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Musify — Your Sound, Your World</title>
+<meta name="description" content="Musify — an advanced browser-based music player with playlists, search, genre filtering, and a live audio-reactive visualizer." />
+<link rel="icon" href="assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ===== SIDEBAR / LIBRARY ===== -->
+  <aside class="library" id="library">
+    <div class="library-header">
+      <div class="logo">
+        <span class="logo-mark">🎧</span>
+        <span class="logo-text">Musify</span>
+      </div>
+      <button class="icon-btn mobile-close" id="closeLibrary" aria-label="Close library">✕</button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search songs or artists…" autocomplete="off" />
+    </div>
+
+    <div class="genre-chips" id="genreChips">
+      <button class="chip active" data-genre="all">All</button>
+    </div>
+
+    <div class="playlist" id="playlist" role="list"></div>
+  </aside>
+
+  <!-- ===== NOW PLAYING ===== -->
+  <main class="now-playing">
+    <button class="icon-btn mobile-menu" id="openLibrary" aria-label="Open library">☰ Library</button>
+
+    <div class="np-art-wrap">
+      <canvas class="visualizer" id="visualizer"></canvas>
+      <div class="vinyl" id="vinyl">
+        <img id="artCover" src="assets/covers/midnight-drift.svg" alt="Album cover" />
+        <div class="vinyl-hole"></div>
+      </div>
+    </div>
+
+    <div class="np-meta">
+      <h1 id="npTitle">Select a track</h1>
+      <p id="npArtist">—</p>
+      <span class="genre-pill" id="npGenre">&nbsp;</span>
+    </div>
+
+    <div class="progress-row">
+      <span class="time" id="curTime">0:00</span>
+      <input type="range" id="seekBar" class="seek" min="0" max="100" value="0" step="0.1" />
+      <span class="time" id="durTime">0:00</span>
+    </div>
+
+    <div class="transport">
+      <button class="ctrl-btn" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false">🔀</button>
+      <button class="ctrl-btn" id="prevBtn" aria-label="Previous track">⏮</button>
+      <button class="ctrl-btn play-btn" id="playBtn" aria-label="Play">
+        <svg id="playIcon" viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" width="26" height="26" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <button class="ctrl-btn" id="nextBtn" aria-label="Next track">⏭</button>
+      <button class="ctrl-btn" id="repeatBtn" aria-label="Repeat" aria-pressed="false">🔁</button>
+    </div>
+
+    <div class="secondary-row">
+      <button class="icon-btn like-btn" id="likeBtn" aria-label="Like track" aria-pressed="false">🤍</button>
+      <div class="volume-wrap">
+        <button class="icon-btn" id="muteBtn" aria-label="Mute">🔊</button>
+        <input type="range" id="volumeBar" class="volume" min="0" max="100" value="70" />
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== MOBILE MINI PLAYER ===== -->
+  <button class="mini-player" id="miniPlayer">
+    <img id="miniCover" src="assets/covers/midnight-drift.svg" alt="" />
+    <div class="mini-meta">
+      <span id="miniTitle">Select a track</span>
+      <span id="miniArtist">—</span>
+    </div>
+    <span class="mini-play" id="miniPlayIcon">▶</span>
+  </button>
+
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script src="data/tracks.js"></script>
+<script src="js/visualizer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

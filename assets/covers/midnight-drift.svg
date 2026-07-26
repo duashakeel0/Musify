@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg-midnight-drift" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b1055"/>
+      <stop offset="100%" stop-color="#7597de"/>
+    </linearGradient>
+    <radialGradient id="glow-midnight-drift" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#f4c4f3" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f4c4f3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg-midnight-drift)"/>
+  <circle cx="135" cy="147" r="150" fill="url(#glow-midnight-drift)"/>
+  <path d="M 326.3,250.0 Q 326.3,250.0 320.2,285.3 Q 314.1,320.5 280.9,335.5 Q 247.7,350.5 210.8,348.9 Q 173.8,347.3 148.7,318.0 Q 123.5,288.8 135.1,254.2 Q 146.7,219.7 166.7,197.4 Q 186.8,175.2 219.1,152.2 Q 251.3,129.2 277.9,158.4 Q 304.5,187.5 315.4,218.8 Z" fill="#f4c4f3" opacity="0.35"/>
+  <path d="M 250.0,190.0 Q 250.0,190.0 240.1,211.1 Q 230.3,232.2 211.7,248.1 Q 193.0,263.9 169.7,256.1 Q 146.3,248.3 132.8,230.2 Q 119.4,212.1 114.3,188.2 Q 109.3,164.3 121.7,137.4 Q 134.1,110.5 164.7,106.9 Q 195.3,103.3 220.9,118.7 Q 246.6,134.2 248.3,162.1 Z" fill="#2b1055" opacity="0.4"/>
+  <g opacity="0.5" stroke="#f4c4f3" stroke-width="1.5" fill="none">
+    <circle cx="200" cy="200" r="40"/>
+    <circle cx="200" cy="200" r="66"/>
+    <circle cx="200" cy="200" r="92"/>
+    <circle cx="200" cy="200" r="118"/>
+    <circle cx="200" cy="200" r="144"/>
+  </g>
+</svg>
