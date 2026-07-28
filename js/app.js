@@ -30,11 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const library = $('library');
   const openLibraryBtn = $('openLibrary');
   const closeLibraryBtn = $('closeLibrary');
-  const miniPlayer = $('miniPlayer');
-  const miniCover = $('miniCover');
-  const miniTitle = $('miniTitle');
-  const miniArtist = $('miniArtist');
-  const miniPlayIcon = $('miniPlayIcon');
+  const barCover = $('barCover');
+  const barTitle = $('barTitle');
+  const barArtist = $('barArtist');
+  const greetingEl = $('greeting');
 
   let likedIds = new Set(JSON.parse(localStorage.getItem(LIKES_KEY) || '[]'));
   let activeGenre = 'all';
@@ -163,12 +162,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!track) return;
     audio.src = track.src;
     artCover.src = track.cover;
-    miniCover.src = track.cover;
+    barCover.src = track.cover;
     npTitle.textContent = track.title;
     npArtist.textContent = track.artist;
     npGenre.textContent = track.genre;
-    miniTitle.textContent = track.title;
-    miniArtist.textContent = track.artist;
+    barTitle.textContent = track.title;
+    barArtist.textContent = track.artist;
     updateLikeButton();
     renderPlaylist();
     addToRecentlyPlayed(track.id);
@@ -213,7 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function setPlayingUI(playing) {
     playIcon.style.display = playing ? 'none' : 'block';
     pauseIcon.style.display = playing ? 'block' : 'none';
-    miniPlayIcon.textContent = playing ? '⏸' : '▶';
     vinyl.classList.toggle('spinning', playing);
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   }
@@ -227,11 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (visible.length) playFromVisible(visible[0].id);
       return;
     }
-    audio.paused ? play() : pause();
-  });
-
-  miniPlayer.addEventListener('click', () => {
-    if (queueIndex === -1) return;
     audio.paused ? play() : pause();
   });
 
@@ -346,6 +339,10 @@ document.addEventListener('DOMContentLoaded', () => {
     navigator.mediaSession.setActionHandler('previoustrack', () => goToOffset(-1));
     navigator.mediaSession.setActionHandler('nexttrack', () => goToOffset(1));
   }
+
+  // ---------- greeting ----------
+  const hour = new Date().getHours();
+  greetingEl.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
   // ---------- initial render ----------
   renderPlaylist();
