@@ -5,7 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const audio = $('audio');
   const playlistEl = $('playlist');
-  const genreChipsEl = $('genreChips');
+  const genreTilesEl = $('genreTiles');
+  const recentSection = $('recentlyPlayedSection');
+  const recentStripEl = $('recentStrip');
   const searchInput = $('searchInput');
   const artCover = $('artCover');
   const vinyl = $('vinyl');
@@ -45,16 +47,19 @@ document.addEventListener('DOMContentLoaded', () => {
   let isSeeking = false;
   let visualizer = null;
 
-  // ---------- genre chips ----------
+  const RECENT_KEY = 'musify.recentlyPlayed';
+  let recentlyPlayed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+
+  // ---------- genre browse tiles ----------
   const genres = ['all', ...new Set(TRACKS.map(t => t.genre))];
-  genreChipsEl.innerHTML = genres.map(g =>
-    `<button class="chip${g === 'all' ? ' active' : ''}" data-genre="${g}">${g === 'all' ? 'All' : g}</button>`
+  genreTilesEl.innerHTML = genres.map(g =>
+    `<button class="genre-tile${g === 'all' ? ' active' : ''}" data-genre="${g}">${g === 'all' ? 'All Songs' : g}</button>`
   ).join('');
-  genreChipsEl.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      genreChipsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeGenre = chip.dataset.genre;
+  genreTilesEl.querySelectorAll('.genre-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      genreTilesEl.querySelectorAll('.genre-tile').forEach(t => t.classList.remove('active'));
+      tile.classList.add('active');
+      activeGenre = tile.dataset.genre;
       renderPlaylist();
     });
   });
@@ -86,7 +91,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const liked = likedIds.has(t.id);
       return `
         <div class="track-row${isActive ? ' active playing-indicator' : ''}" data-id="${t.id}" role="listitem">
-          <img src="${t.cover}" alt="" />
+          <div class="track-cover">
+            <img src="${t.cover}" alt="" />
+            <span class="cover-play">▶</span>
+          </div>
           <div class="track-info">
             <span class="t-title">${t.title}</span>
             <span class="t-artist">${t.artist}</span>
@@ -134,6 +142,14 @@ document.addEventListener('DOMContentLoaded', () => {
     play();
   }
 
+  function playTrackById(id) {
+    queue = TRACKS.slice();
+    queueIndex = queue.findIndex(t => t.id === id);
+    if (isShuffle) buildShuffleOrder();
+    loadTrack(queue[queueIndex]);
+    play();
+  }
+
   function buildShuffleOrder() {
     const indices = queue.map((_, i) => i).filter(i => i !== queueIndex);
     for (let i = indices.length - 1; i > 0; i--) {
@@ -155,6 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
     miniArtist.textContent = track.artist;
     updateLikeButton();
     renderPlaylist();
+    addToRecentlyPlayed(track.id);
     document.title = `${track.title} — Musify`;
 
     if ('mediaSession' in navigator) {
@@ -164,6 +181,26 @@ document.addEventListener('DOMContentLoaded', () => {
         album: 'Musify',
       });
     }
+  }
+
+  function addToRecentlyPlayed(id) {
+    recentlyPlayed = [id, ...recentlyPlayed.filter(x => x !== id)].slice(0, 6);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(recentlyPlayed));
+    renderRecentlyPlayed();
+  }
+
+  function renderRecentlyPlayed() {
+    const tracks = recentlyPlayed.map(id => TRACKS.find(t => t.id === id)).filter(Boolean);
+    if (tracks.length === 0) { recentSection.style.display = 'none'; return; }
+    recentSection.style.display = 'block';
+    recentStripEl.innerHTML = tracks.map(t => `
+      <div class="recent-tile" data-id="${t.id}">
+        <img src="${t.cover}" alt="" />
+        <span>${t.title}</span>
+      </div>`).join('');
+    recentStripEl.querySelectorAll('.recent-tile').forEach(tile => {
+      tile.addEventListener('click', () => playTrackById(tile.dataset.id));
+    });
   }
 
   function play() {
@@ -312,4 +349,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- initial render ----------
   renderPlaylist();
+  renderRecentlyPlayed();
 });

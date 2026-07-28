@@ -34,10 +34,15 @@
       <input type="text" id="searchInput" placeholder="Search songs or artists…" autocomplete="off" />
     </div>
 
-    <div class="genre-chips" id="genreChips">
-      <button class="chip active" data-genre="all">All</button>
+    <div class="section-label">Browse</div>
+    <div class="genre-tiles" id="genreTiles"></div>
+
+    <div class="recently-played" id="recentlyPlayedSection" style="display:none">
+      <div class="section-label">Recently Played</div>
+      <div class="recent-strip" id="recentStrip"></div>
     </div>
 
+    <div class="section-label playlist-label">Your Library</div>
     <div class="playlist" id="playlist" role="list"></div>
   </aside>
 
